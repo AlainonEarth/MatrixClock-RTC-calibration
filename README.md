@@ -1,5 +1,7 @@
 # MatrixClock-RTC-calibration
 
+The latest version is always the recommended one (unless special application notes indicating "exclusively for").
+
 A practical calibration for the DS3231M real-time clock used in MatrixClock devices.
 
 Measure RTC frequency error and calculate aging-register corrections using two independent reference approaches:
@@ -134,7 +136,10 @@ MAX_SQW_DIAG_PPM               // Maximum accepted SQW diagnostic drift
 
 APPROACH II
 
-The GPS PPS RTC Calibration Sketch is firmware designed to evaluate the timekeeping accuracy of a DS3231M RTC using a GPS receiver's precise 1 pulse-per-second (PPS) signal as a timing reference. The PPS signal will be connected to GPIO2. Because this is a special pin, you need to wait for the firmware to tell you that the setup is complete; only after that you make your connection to your PPS signal. This is due to the fact that the GPIO2 must be HIGH during boot. The signal from your GPS module alternates between HIGH and LOW, and if it is LOW, then your device will go into a firmware download status. This approach produces close results to the first approach (see the current testing section for more details). This is the approach to trust. Additional configuration information available in the sketch.
+The GPS PPS RTC Calibration Sketch is firmware designed to evaluate the timekeeping accuracy of a DS3231M RTC using a GPS receiver's precise 1 pulse-per-second (PPS) signal as a timing reference. The PPS signal will be connected to GPIO2. Because this is a special pin, you need to wait for the firmware to tell you that the setup is complete; only after that you make your connection to your PPS signal. This is due to the fact that the GPIO2 must be HIGH during boot. The signal from your GPS module alternates between HIGH and LOW, and if it is LOW, then your device will go into a firmware download status. This approach produces close results to the first approach (see the current testing section for more details). This is the approach to trust.
+
+The GPS PPS calibration firmware may modify the DS3231M control register (0x0E) to configure the RTC's 1 Hz square-wave output. This output is required to compare the RTC timing against the GPS receiver's PPS reference. The aging offset register (0x10) is never automatically modified. The firmware measures the RTC frequency error and calculates a recommended aging-register correction. The recommendation is reported to the user for manual application. This distinction ensures that configuring the RTC for measurement does not inadvertently alter the oscillator calibration being evaluated. Additional configuration information available in the sketch.
+
 
 GPS PPS measurement: Uses the GPS receiver's 1 Hz PPS signal as a precision timing reference.
 
