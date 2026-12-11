@@ -1,5 +1,9 @@
 # MatrixClock-RTC-calibration
 
+MATRIXCLOCK FIRMWARE AVAILABLE!
+
+The missing piece has now arrived :). I have released a working version of the MatrixClock firmware. It's available here under my username.
+
 The latest version is always the recommended one (unless special application notes indicating "exclusively for").
 
 A practical calibration for the DS3231M real-time clock used in MatrixClock devices.
